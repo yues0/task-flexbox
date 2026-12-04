@@ -4,3 +4,37 @@ body,
     height: 100%;
     margin: 0;
 }
+
+/* Обращаемся к правильному классу из HTML */
+.flex-container {
+    width: 700px;
+    height: 300px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+/* Стилизуем все div внутри контейнера */
+.flex-container div {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #daa520;
+}
+
+/* Первый и пятый элементы (прижаты к верху) */
+.flex-container div:nth-child(1),
+.flex-container div:nth-child(5) {
+    align-self: flex-start;
+}
+
+/* Второй и четвертый (посередине) */
+.flex-container div:nth-child(2),
+.flex-container div:nth-child(4) {
+    align-self: center;
+}
+
+/* Третий (внизу) */
+.flex-container div:nth-child(3) {
+    align-self: flex-end;
+}
