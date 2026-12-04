@@ -3,51 +3,38 @@ body,
 #root {
     height: 100%;
     margin: 0;
-    
-}
-/* 2. Контейнер должен быть шириной 700px и высотой 300px */
-.container {
-  width: 700px;
-  height: 300px;
-  
-  /* 8. Элементы располагаются по всей оси X с одинаковыми промежутками */
-  display: flex;
-  justify-content: space-between; /* Распределяет элементы с равными промежутками */
-  
-  /* Выравнивание по поперечной оси Y (по умолчанию stretch, но нам нужно управлять каждым элементом отдельно) */
-  align-items: flex-start; 
 }
 
-/* 3. Элементы - круги 100x100px */
-.item {
-  width: 100px;
-  height: 100px;
-  
-  /* 4. Цвет элементов - #DAAS20 (опечатка в задании, скорее всего имелось в виду #DAA520 - Goldenrod, но если тесты не пройдут, используйте #DAAS20) */
-  background-color: #DAA520; 
-  
-  /* Делаем их кругами */
-  border-radius: 50%;
-  
-  /* Чтобы текст внутри (если он есть) был по центру */
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* Обращаемся к правильному классу из HTML */
+.flex-container {
+    width: 700px;
+    height: 300px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
 }
 
-/* 5. Первый и пятый элементы прижаты к верхнему краю оси Y */
-.item:first-child,
-.item:last-child {
-  align-self: flex-start;
+/* Стилизуем все div внутри контейнера */
+.flex-container div {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #daa520;
 }
 
-/* 6. Второй и четвертый элементы посередине по оси Y */
-.item:nth-child(2),
-.item:nth-child(4) {
-  align-self: center;
+/* Первый и пятый элементы (прижаты к верху) */
+.flex-container div:nth-child(1),
+.flex-container div:nth-child(5) {
+    align-self: flex-start;
 }
 
-/* 7. Третий элемент внизу по оси Y */
-.item:nth-child(3) {
-  align-self: flex-end;
+/* Второй и четвертый (посередине) */
+.flex-container div:nth-child(2),
+.flex-container div:nth-child(4) {
+    align-self: center;
+}
+
+/* Третий (внизу) */
+.flex-container div:nth-child(3) {
+    align-self: flex-end;
 }
